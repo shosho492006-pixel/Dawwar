@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawwar — محرك بحث داخل محتوى الفيديوهات</title>
+<meta name="description" content="Dawwar — محرك بحث في النص المنطوق داخل ٤٤ فيديو تعليميًا في ١٠ مواد، يعيد اللحظة التي قيلت فيها الكلمة مع رابط يوتيوب على الثانية. مشروع CS301 — Information Retrieval Systems.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="dw-ui">
+  <div class="dw-wrap">
+
+    <div class="dw-hero">
+      <span class="dw-orb a"></span><span class="dw-orb b"></span><span class="dw-orb c"></span>
+      <div class="dw-wave" id="wave"></div>
+      <div class="dw-logo">
+        <span class="dw-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+        <h1>Dawwar</h1>
+      </div>
+      <p>محرك بحث في النص المنطوق داخل الفيديو، لا في عنوانه فقط: يبحث في ٤٤ فيديو حقيقيًا في ١٠ مواد، ويعيد اللحظة التي قيلت فيها الكلمة مع رابط يفتح يوتيوب على الثانية نفسها.</p>
+    </div>
+
+    <div class="dw-sec-t"><span class="dw-n">١</span>ابحث</div>
+    <form class="dw-search" id="searchForm" autocomplete="off">
+      <input id="q" type="text" placeholder="ابحث عن كلمة أو جملة داخل الفيديوهات…" aria-label="مربع البحث">
+      <button class="dw-go" type="submit">بحث</button>
+    </form>
+
+    <div class="dw-sec-t"><span class="dw-n">٢</span>اختر المادة</div>
+    <div class="dw-row" id="courses"></div>
+
+    <div class="dw-sec-t"><span class="dw-n">٣</span>اختر القناة<small id="chanNote" hidden></small></div>
+    <div class="dw-row" id="channels"></div>
+    <div id="chanHint"></div>
+
+    <div class="dw-sec-t">فيديوهات القناة<small id="vidNote" hidden></small></div>
+    <div class="dw-row" id="videos"></div>
+
+    <div class="dw-sec-t"><span class="dw-n">٤</span>اقتراحات جاهزة<small>اضغط اقتراحًا ليبحث فورًا</small></div>
+    <div class="dw-row" id="chips"></div>
+    <div id="chipHint"></div>
+
+    <div id="scope"></div>
+    <div id="results" aria-live="polite"></div>
+
+    <section class="dw-panel" id="evalPanel">
+      <h3>التقييم — Precision و Recall</h3>
+      <p>القياس على ١٢ استعلامًا في هذه البيانات، عند أول ٤ نتائج، بمقارنة الفيديو المُعاد بالفيديوهات التي تشرح الموضوع فعلًا (حكم بشري). الأرقام أدناه يحسبها المحرك نفسه داخل المتصفح على البيانات نفسها.</p>
+      <div class="dw-stat-grid" id="evalStats"></div>
+      <table class="dw-tbl" id="evalTable"></table>
+    </section>
+
+    <section class="dw-panel" id="aboutPanel">
+      <h3>عن المشروع — Dawwar · CS301 Information Retrieval Systems</h3>
+      <p>مسار المعالجة: نص الفيديو ← تقسيم إلى كلمات ← إزالة كلمات التوقف ← إرجاع الكلمة إلى أصلها ← فهرس معكوس ← أوزان TF-IDF ← تشابه Cosine ← ترتيب النتائج ← مقتطف ورابط على الثانية.</p>
+      <div class="dw-stat-grid" id="aboutStats"></div>
+      <div class="dw-pipe" id="pipe"></div>
+      <p style="margin-top:14px">حدود المشروع: النصوص المتاحة ٤٤ فيديو في ١٠ مواد، وأول ٥ دقائق فقط من كل فيديو. والنص مستخرج آليًا من يوتيوب ففيه أخطاء سمعية، والبحث لا يترجم، فالكلمة الإنجليزية لا تجد مقابلها العربي.</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="data/corpus.js"></script>
+<script src="assets/text.js"></script>
+<script src="assets/ir.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
